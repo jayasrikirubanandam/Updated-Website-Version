@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFS Workflow Applications</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar for sidebar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #334155;
+            border-radius: 20px;
+        }
+        /* Loader animation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-bottom-color: #2563eb;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="flex h-screen bg-slate-50 font-sans text-slate-800 overflow-hidden">
+
+    <!-- Sidebar -->
+    <div class="w-[280px] bg-[#1a202c] flex flex-col h-full flex-shrink-0 shadow-lg z-10">
+        <div class="p-6 pb-2">
+            <h2 class="text-slate-400 text-[11px] font-bold tracking-widest uppercase">Applications</h2>
+        </div>
+        <div class="flex-1 overflow-y-auto py-2 custom-scrollbar">
+            <nav class="flex flex-col px-3 gap-0.5" id="app-nav">
+                <!-- Navigation items will be injected by JavaScript -->
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0 z-10">
+            <div class="flex items-center gap-6">
+                <button type="button" onclick="navigateToLanding()" class="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 font-medium transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Back to Home
+                </button>
+                <div class="h-5 w-px bg-gray-300"></div>
+                <div class="flex items-center gap-4">
+                    <h1 class="text-lg font-semibold text-indigo-950">
+                        Workflow of TFS <span id="storyTitle">#####</span>
+                    </h1>
+                    <div class="h-4 w-px bg-gray-300"></div>
+                    <div class="flex items-center gap-3 text-[13px]">
+                        <div class="flex items-center gap-1.5 bg-blue-50/50 text-blue-700 px-2.5 py-1 rounded-md border border-blue-100/50 shadow-sm">
+                            <span class="text-blue-500/90 font-medium">Fee Schedule:</span>
+                            <span id="fee-schedule-value" class="font-bold tracking-wide">XXXX</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-50 text-slate-600 px-2.5 py-1 rounded-md border border-slate-200/70 shadow-sm">
+                            <span class="text-slate-500 font-medium">Last updated:</span>
+                            <span id="last-updated-value" class="font-bold tracking-wide">XXXX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-sm font-medium text-gray-400">
+                MN Team Portal
+            </div>
+        </header>
+
+        <!-- Scrollable Form Content -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-10 relative bg-[#f4f7fa]">
+            <!-- Main Card -->
+            <div class="max-w-[900px] mx-auto bg-white rounded-2xl shadow-sm border border-gray-200/60 p-8 md:p-10 relative overflow-hidden">
+                
+                <!-- Loader Overlay -->
+                <div id="loader-overlay" class="hidden absolute inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center transition-opacity">
+                    <div class="loader mb-4"></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Running <span id="running-app-name">Application</span>...</h3>
+                    <p class="text-gray-500 text-sm">Please wait while the process completes.</p>
+                </div>
+
+                <div class="mb-8 border-b border-gray-100 pb-6">
+                    <h2 id="app-title" class="text-2xl font-bold text-gray-900 mb-1">Application 1 - Data Configuration</h2>
+                    <p id="app-desc" class="text-gray-500 text-sm">Configure and manage data settings for your workflow.</p>
+                </div>
+
+                <!-- Story Information Box -->
+                <div class="bg-[#f0f7ff] border border-[#dbeafe] rounded-xl p-4 flex items-start gap-3 mb-8">
+                    <i data-lucide="info" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <h4 class="text-sm font-semibold text-blue-900 mb-1">Story Information</h4>
+                        <p class="text-[13px] text-blue-800/80 font-medium">
+                            Story ID: <span id="storyIdValue">STY-0000</span> <span class="mx-2 text-blue-300">|</span> Year: <span id="storyYearValue">N/A</span> <span class="mx-2 text-blue-300">|</span> LOB: <span id="storyLobValue">N/A</span> <span class="mx-2 text-blue-300">|</span> FS: <span id="storyFsValue">N/A</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form class="space-y-6" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <!-- Environment -->
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                                Environment <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 block p-3 pr-10 transition-all outline-none">
+                                    <option>Select Environment</option>
+                                    <option>Development</option>
+                                    <option>QA</option>
+                                    <option>Production</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Region -->
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                                Region <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 block p-3 pr-10 transition-all outline-none">
+                                    <option>Select Region</option>
+                                    <option>US-East</option>
+                                    <option>US-West</option>
+                                    <option>EU-Central</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Configuration Name -->
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                                Configuration Name
+                            </label>
+                            <input type="text" placeholder="Enter configuration name" class="w-full bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 block p-3 transition-all outline-none placeholder:text-gray-400" />
+                        </div>
+
+                        <!-- Version -->
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                                Version
+                            </label>
+                            <input type="text" placeholder="e.g., 1.0.0" class="w-full bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 block p-3 transition-all outline-none placeholder:text-gray-400" />
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-1.5">
+                        <label class="text-sm font-semibold text-gray-700 flex items-center gap-1">
+                            Description
+                        </label>
+                        <textarea rows="4" placeholder="Enter description..." class="w-full bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 block p-3 transition-all outline-none resize-y placeholder:text-gray-400"></textarea>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3 pt-8 mt-4">
+                        <button type="button" onclick="runApplication()" class="inline-flex items-center gap-2 bg-[#1a56db] hover:bg-blue-800 text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition-colors focus:ring-4 focus:ring-blue-200 shadow-sm">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            Run Application
+                        </button>
+                        <button type="button" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold py-2.5 px-6 rounded-lg transition-colors focus:ring-4 focus:ring-gray-100 shadow-sm">
+                            Validate
+                        </button>
+                        <button type="reset" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold py-2.5 px-6 rounded-lg transition-colors focus:ring-4 focus:ring-gray-100 shadow-sm ml-auto">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application Data
+        const applications = [
+            { id: 1, name: 'Application 1', title: 'Application 1 - Data Configuration', desc: 'Configure and manage data settings for your workflow.', icon: 'file-text' },
+            { id: 2, name: 'Application 2', title: 'Application 2 - Database Sync', desc: 'Synchronize database records across environments.', icon: 'database' },
+            { id: 3, name: 'Application 3', title: 'Application 3 - Task Management', desc: 'Manage and assign pending workflow tasks.', icon: 'clipboard-list' },
+            { id: 4, name: 'Application 4', title: 'Application 4 - System Options', desc: 'Adjust global system options and parameters.', icon: 'settings-2' },
+            { id: 5, name: 'Application 5', title: 'Application 5 - Analytics Engine', desc: 'Run detailed analytics on workflow performance.', icon: 'bar-chart-2' },
+            { id: 6, name: 'Application 6', title: 'Application 6 - Cloud Deployment', desc: 'Deploy packaged workflows to cloud environments.', icon: 'cloud' },
+            { id: 7, name: 'Application 7', title: 'Application 7 - Scheduler', desc: 'Schedule recurring workflow executions.', icon: 'clock' },
+            { id: 8, name: 'Application 8', title: 'Application 8 - Audit Logs', desc: 'Review and verify system audit logs.', icon: 'file-check' },
+            { id: 9, name: 'Application 9', title: 'Application 9 - Portfolio Manager', desc: 'Manage workflow portfolios and groups.', icon: 'briefcase' },
+            { id: 10, name: 'Application 10', title: 'Application 10 - Advanced Settings', desc: 'Configure advanced system properties.', icon: 'settings' },
+            { id: 11, name: 'Application 11', title: 'Application 11 - User Access', desc: 'Manage user roles and access permissions.', icon: 'users' },
+            { id: 12, name: 'Application 12', title: 'Application 12 - Security Scan', desc: 'Run security vulnerability scans on workflows.', icon: 'shield' },
+        ];
+
+        let activeAppId = 1;
+
+        function getStoryContext() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                storyId: params.get('storyId') || '#####',
+                year: params.get('year') || 'N/A',
+                lob: params.get('lob') || 'N/A',
+                fs: params.get('fs') || 'N/A'
+            };
+        }
+
+        function hydrateStoryContext() {
+            const { storyId, year, lob, fs } = getStoryContext();
+            const titleEl = document.getElementById('storyTitle');
+            const idEl = document.getElementById('storyIdValue');
+            const yearEl = document.getElementById('storyYearValue');
+            const lobEl = document.getElementById('storyLobValue');
+            const fsEl = document.getElementById('storyFsValue');
+            const feeScheduleEl = document.getElementById('fee-schedule-value');
+
+            const feeScheduleValue = fs && fs !== 'N/A' ? fs : 'XXXX';
+
+            if (titleEl) {
+                titleEl.textContent = storyId;
+            }
+            if (idEl) {
+                idEl.textContent = storyId;
+            }
+            if (yearEl) {
+                yearEl.textContent = year;
+            }
+            if (lobEl) {
+                lobEl.textContent = lob;
+            }
+            if (fsEl) {
+                fsEl.textContent = fs;
+            }
+            if (feeScheduleEl) {
+                feeScheduleEl.textContent = feeScheduleValue;
+            }
+        }
+
+        // Initialize Sidebar
+        const navContainer = document.getElementById('app-nav');
+        
+        // Function to update Fee Schedule and Last Updated values
+        function updateHeaderValues(feeSchedule, lastUpdated) {
+            if (feeSchedule) {
+                document.getElementById('fee-schedule-value').textContent = feeSchedule;
+            }
+            if (lastUpdated) {
+                document.getElementById('last-updated-value').textContent = lastUpdated;
+            }
+        }
+        
+        function renderSidebar() {
+            navContainer.innerHTML = applications.map(app => {
+                const isActive = app.id === activeAppId;
+                const baseClasses = "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 w-full text-left";
+                const activeClasses = isActive 
+                    ? "bg-blue-600/15 text-blue-400 shadow-[inset_4px_0_0_0_#3b82f6]" 
+                    : "text-slate-300 hover:bg-slate-800 hover:text-white";
+                
+                const iconColor = isActive ? "text-blue-400" : "text-slate-400";
+
+                return `
+                    <button onclick="switchApp(${app.id})" class="${baseClasses} ${activeClasses}">
+                        <i data-lucide="${app.icon}" class="w-[18px] h-[18px] ${iconColor}"></i>
+                        ${app.name}
+                    </button>
+                `;
+            }).join('');
+            
+            // Re-initialize Lucide icons for new DOM elements
+            lucide.createIcons();
+        }
+
+        // Handle App Switching
+        function switchApp(id) {
+            activeAppId = id;
+            const app = applications.find(a => a.id === id);
+            
+            // Update UI text
+            document.getElementById('app-title').textContent = app.title;
+            document.getElementById('app-desc').textContent = app.desc;
+            document.getElementById('running-app-name').textContent = app.name;
+            
+            renderSidebar();
+        }
+
+        // Handle Run Application Loader
+        function runApplication() {
+            const loader = document.getElementById('loader-overlay');
+            loader.classList.remove('hidden');
+            
+            // Simulate processing time
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                
+                // Example: Update header values from database response
+                // updateHeaderValues('FS-2024-Q1-PREMIUM', '2026-03-19 14:32:15');
+            }, 2500);
+        }
+
+        function navigateToLanding() {
+            window.location.href = 'landingPage.html';
+        }
+
+        // Initial render
+        renderSidebar();
+        lucide.createIcons();
+        hydrateStoryContext();
+        
+        // Example usage: Call this function when you receive data from your database
+        // Simulating a database call after page load
+        // setTimeout(() => {
+        //     updateHeaderValues('FS-2024-Q1-ENTERPRISE', '2026-03-19 10:45:30');
+        // }, 1000);
+    </script>
+</body>
+</html>

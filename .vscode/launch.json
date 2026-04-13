@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-App<portalnewversion>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.v2.portalnewversion.App",
+            "projectName": "portalnewversion",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

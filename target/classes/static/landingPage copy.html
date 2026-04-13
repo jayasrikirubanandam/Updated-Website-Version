@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MN Team Portal - Landing Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #111827;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Static Background Pattern - No Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(34, 211, 238, 0.12) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(ellipse at 10% 30%, rgba(59, 130, 246, 0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 90% 70%, rgba(139, 92, 246, 0.2) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 1.25rem 2rem;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            letter-spacing: -0.025em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #111827;
+        }
+
+        .user-greeting {
+            position: relative;
+            margin-left: 1rem;
+            padding-left: 2rem;
+            border-left: 1px solid #d1d5db;
+            color: #111827;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .user-greeting:hover {
+            color: #2563eb;
+        }
+
+        /* User Dropdown Menu */
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s;
+        }
+
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .user-dropdown a:first-child {
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        .user-dropdown a:last-child {
+            border-radius: 0 0 0.5rem 0.5rem;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-dropdown a:hover {
+            background: #f9fafb;
+            color: #2563eb;
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 3rem;
+            position: relative;
+        }
+
+        section#home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        section:not(#home) {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 50%, #ffffff 100%);
+        }
+
+        section:nth-child(even):not(#home) {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 50%, #f9fafb 100%);
+        }
+
+        .home-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .container-narrow {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.025em;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 .username {
+            color: #60a5fa;
+            font-weight: 700;
+        }
+
+        h1.dark {
+            color: #111827;
+            text-shadow: none;
+        }
+
+        /* Glass Card Style - Fixed Height */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            transition: box-shadow 0.3s, transform 0.3s;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* Three Column Layout */
+        .three-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1024px) {
+            .three-column-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Calendar Styles */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .calendar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            letter-spacing: -0.025em;
+            flex: 1;
+            text-align: center;
+        }
+
+        .calendar-nav-btn {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 0.5rem;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .calendar-nav-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: scale(1.05);
+        }
+
+        .calendar-content {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.3rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #64748b;
+            padding: 0.3rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+            position: relative;
+            background: rgba(249, 250, 251, 0.6);
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .calendar-day:hover {
+            background: rgba(226, 232, 240, 0.8);
+        }
+
+        .calendar-day.deployment {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        .calendar-day.current-week-deployment {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        .calendar-day.today {
+            box-shadow: 0 0 0 2px #2563eb, 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .calendar-day.deployment::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            width: 0.2rem;
+            height: 0.2rem;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .calendar-day.current-week-deployment::after {
+            display: none;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.875rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.6);
+            flex-shrink: 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .legend-color.blue-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
+        }
+
+        .legend-color.blue-light {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .legend-text {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Search Box Styles */
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .add-message-btn {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .add-message-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .search-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .search-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            padding-right: 2.5rem;
+            background: rgba(249, 250, 251, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: 0.875rem;
+            font-size: 0.8rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            color: #94a3b8;
+        }
+
+        .search-button {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 0.875rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .search-button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .search-results {
+            background: rgba(249, 250, 251, 0.6);
+            border-radius: 0.875rem;
+            overflow: hidden;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table thead {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+        }
+
+        .results-table th {
+            text-align: left;
+            padding: 0.625rem 0.75rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* NEW: Optimized column widths for proper display */
+        .results-table th:nth-child(1),
+        .results-table td:nth-child(1) {
+            width: 20%; /* ID column */
+        }
+
+        .results-table th:nth-child(2),
+        .results-table td:nth-child(2) {
+            width: 12%; /* Year column */
+        }
+
+        .results-table th:nth-child(3),
+        .results-table td:nth-child(3) {
+            width: 15%; /* LOB column */
+        }
+
+        .results-table th:nth-child(4),
+        .results-table td:nth-child(4) {
+            width: 28%; /* FS column - sized for 20 characters */
+            max-width: 200px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .results-table th:nth-child(5),
+        .results-table td:nth-child(5) {
+            width: 25%; /* Action column */
+            text-align: center;
+        }
+        /* END column width optimization */
+            
+        .results-table td {
+            padding: 0.625rem 0.75rem;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.4);
+        }
+
+        .results-table tbody tr {
+            transition: background 0.15s;
+        }
+
+        .results-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .story-id-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .story-id-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .status-add {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-exists {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .no-results {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        /* Modal/Popup Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-select {
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            outline: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-textarea {
+            resize: none;
+            min-height: 100px;
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-textarea:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* NEW REQUIREMENT 1: Add Button & Exists Text Styles */
+        .form-hint {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        input[list]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+        }
+
+        .add-folder-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        .add-folder-button:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .exists-text {
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+        /* END NEW REQUIREMENT 1 STYLES */
+
+        /* Message Corner Styles */
+        .messages-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .message-card {
+            border-left: 3px solid;
+            background: linear-gradient(90deg, rgba(249, 250, 251, 0.9) 0%, transparent 100%);
+            padding: 0.875rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            transition: all 0.2s;
+        }
+
+        .message-card:hover {
+            background: linear-gradient(90deg, rgba(241, 245, 249, 0.95) 0%, transparent 100%);
+            transform: translateX(2px);
+        }
+
+        .message-card.info {
+            border-left-color: #0ea5e9;
+        }
+
+        .message-card.success {
+            border-left-color: #10b981;
+        }
+
+        .message-card.warning {
+            border-left-color: #dc2626;
+        }
+
+        .message-content {
+            display: flex;
+            gap: 0.625rem;
+        }
+
+        .message-icon {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .message-icon.info {
+            color: #0ea5e9;
+        }
+
+        .message-icon.success {
+            color: #10b981;
+        }
+
+        .message-icon.warning {
+            color: #dc2626;
+        }
+
+        .message-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.375rem;
+            gap: 0.5rem;
+        }
+
+        .message-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .message-date {
+            font-size: 0.65rem;
+            color: #64748b;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .message-text {
+            font-size: 0.75rem;
+            color: #475569;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* Summary Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(219, 234, 254, 0.8) 0%, rgba(191, 219, 254, 0.5) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, rgba(220, 252, 231, 0.8) 0%, rgba(187, 247, 208, 0.5) 100%);
+            border-color: rgba(134, 239, 172, 0.3);
+        }
+
+        .stat-card.yellow {
+            background: linear-gradient(135deg, rgba(254, 249, 195, 0.8) 0%, rgba(254, 240, 138, 0.5) 100%);
+            border-color: rgba(253, 224, 71, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-card.green .stat-number {
+            color: #16a34a;
+        }
+
+        .stat-card.yellow .stat-number {
+            color: #ca8a04;
+        }
+
+        .stat-label {
+            font-size: 1.125rem;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .stat-sublabel {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        /* Story Tiles Grid */
+        .story-tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .story-tile {
+            background: linear-gradient(135deg, rgba(219, 234, 254, 0.8) 0%, rgba(191, 219, 254, 0.5) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-tile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .story-tile:hover::before {
+            opacity: 1;
+        }
+
+        .story-tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            border-color: rgba(147, 197, 253, 0.6);
+        }
+
+        .tile-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .tile-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .tile-label {
+            font-size: 0.95rem;
+            color: #1e293b;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        /* Tile Color Variants */
+        .story-tile.tile-blue {
+            background: linear-gradient(135deg, rgba(219, 234, 254, 0.8) 0%, rgba(191, 219, 254, 0.5) 100%);
+            border-color: rgba(147, 197, 253, 0.3);
+        }
+        .story-tile.tile-blue .tile-count {
+            color: #2563eb;
+        }
+
+        .story-tile.tile-green {
+            background: linear-gradient(135deg, rgba(220, 252, 231, 0.8) 0%, rgba(187, 247, 208, 0.5) 100%);
+            border-color: rgba(134, 239, 172, 0.3);
+        }
+        .story-tile.tile-green .tile-count {
+            color: #16a34a;
+        }
+
+        .story-tile.tile-purple {
+            background: linear-gradient(135deg, rgba(237, 233, 254, 0.8) 0%, rgba(221, 214, 254, 0.5) 100%);
+            border-color: rgba(196, 181, 253, 0.3);
+        }
+        .story-tile.tile-purple .tile-count {
+            color: #7c3aed;
+        }
+
+        .story-tile.tile-orange {
+            background: linear-gradient(135deg, rgba(255, 237, 213, 0.8) 0%, rgba(254, 215, 170, 0.5) 100%);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        .story-tile.tile-orange .tile-count {
+            color: #ea580c;
+        }
+
+        .story-tile.tile-teal {
+            background: linear-gradient(135deg, rgba(204, 251, 241, 0.8) 0%, rgba(153, 246, 228, 0.5) 100%);
+            border-color: rgba(94, 234, 212, 0.3);
+        }
+        .story-tile.tile-teal .tile-count {
+            color: #0d9488;
+        }
+
+        .story-tile.tile-pink {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.8) 0%, rgba(251, 207, 232, 0.5) 100%);
+            border-color: rgba(244, 114, 182, 0.3);
+        }
+        .story-tile.tile-pink .tile-count {
+            color: #db2777;
+        }
+
+        .story-tile.tile-indigo {
+            background: linear-gradient(135deg, rgba(224, 231, 255, 0.8) 0%, rgba(199, 210, 254, 0.5) 100%);
+            border-color: rgba(165, 180, 252, 0.3);
+        }
+        .story-tile.tile-indigo .tile-count {
+            color: #4f46e5;
+        }
+
+        .story-tile.tile-amber {
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.8) 0%, rgba(253, 230, 138, 0.5) 100%);
+            border-color: rgba(252, 211, 77, 0.3);
+        }
+        .story-tile.tile-amber .tile-count {
+            color: #d97706;
+        }
+
+        .story-tile.tile-red {
+            background: linear-gradient(135deg, rgba(254, 226, 226, 0.8) 0%, rgba(254, 202, 202, 0.5) 100%);
+            border-color: rgba(252, 165, 165, 0.3);
+        }
+        .story-tile.tile-red .tile-count {
+            color: #dc2626;
+        }
+
+        /* Story Modal */
+        .story-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .story-modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.95) 100%);
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 1.5rem;
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            animation: slideDown 0.3s ease;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .story-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem 2rem;
+            background: linear-gradient(135deg, rgba(219, 234, 254, 0.5) 0%, rgba(191, 219, 254, 0.3) 100%);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 1.5rem 1.5rem 0 0;
+        }
+
+        .story-modal-title {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.02em;
+        }
+
+        .story-modal-close {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 0.75rem;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #64748b;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .story-modal-close:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #dc2626;
+            border-color: rgba(248, 113, 113, 0.3);
+            transform: scale(1.05);
+        }
+
+        .story-modal-body {
+            flex: 1;
+            overflow: hidden;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-table-container {
+            flex: 1;
+            overflow: auto;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 1rem;
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .story-data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .story-data-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, rgba(249, 250, 251, 0.98) 0%, rgba(241, 245, 249, 0.95) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .story-data-table th {
+            padding: 1rem 0.875rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+            white-space: nowrap;
+        }
+
+        .story-data-table td {
+            padding: 0.875rem;
+            font-size: 0.875rem;
+            color: #334155;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.4);
+        }
+
+        .story-data-table tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .story-data-table tbody tr:hover {
+            background-color: rgba(219, 234, 254, 0.3);
+        }
+
+        .story-data-table th {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+
+        .th-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .sort-filter-icons {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-left: auto;
+        }
+
+        .sort-icon,
+        .filter-icon {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .story-data-table th:hover .sort-icon,
+        .story-data-table th:hover .filter-icon {
+            opacity: 1;
+        }
+
+        .sort-icon.active {
+            opacity: 1;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        /* Filter Dropdown */
+        .filter-dropdown {
+            position: absolute;
+            background: white;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            min-width: 250px;
+            max-width: 350px;
+            z-index: 10001;
+            overflow: hidden;
+        }
+
+        .filter-dropdown-header {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-sort-btn {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            border-radius: 0.5rem;
+            background: rgba(249, 250, 251, 0.8);
+            color: #475569;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .filter-sort-btn:hover {
+            background: rgba(219, 234, 254, 0.5);
+            border-color: #3b82f6;
+        }
+
+        .filter-search-box {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .filter-search-box input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .filter-search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .filter-options-header {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+            background: rgba(249, 250, 251, 0.5);
+        }
+
+        .filter-options-header label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .filter-options {
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .filter-option {
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #334155;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+        }
+
+        .filter-option:hover {
+            background-color: rgba(219, 234, 254, 0.3);
+        }
+
+        .filter-option input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .filter-dropdown-footer {
+            padding: 0.75rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.5);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .filter-action-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .filter-cancel {
+            background: white;
+            color: #64748b;
+        }
+
+        .filter-cancel:hover {
+            background: rgba(248, 250, 252, 0.8);
+        }
+
+        .filter-apply {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .filter-apply:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .progress-value {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 0.625rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 9999px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: width 0.3s;
+        }
+
+        /* Story Cards */
+        .story-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 2rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .story-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .story-info {
+            flex: 1;
+        }
+
+        .story-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .priority-badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .priority-high {
+            background: #fed7aa;
+            color: #9a3412;
+        }
+
+        .priority-critical {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .story-title {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #111827;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .story-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .story-details .separator {
+            color: #d1d5db;
+        }
+
+        .view-button {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .view-button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        /* Tool Cards */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .tool-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+            transition: color 0.3s;
+        }
+
+        .tool-card:hover .tool-name {
+            color: #2563eb;
+        }
+
+        .tool-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .launch-button {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #111827 0%, #374151 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.2);
+        }
+
+        .launch-button:hover {
+            background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+        }
+
+        /* How It Works Steps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .step-number-wrapper {
+            flex-shrink: 0;
+        }
+
+        .step-number {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .step-connector {
+            width: 0.125rem;
+            height: 6rem;
+            background: linear-gradient(180deg, #d1d5db 0%, transparent 100%);
+            margin: 1rem auto;
+        }
+
+        .step-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .step-description {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        .contact-info {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .contact-info h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .contact-details strong {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* Approval Actions */
+        .approval-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .approve-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+        }
+
+        .approve-button:hover {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        }
+
+        .reject-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        }
+
+        .reject-button:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .approved-status {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
+            color: #166534;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: default;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
+        }
+
+        .cancelled-status {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+            color: #991b1b;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: default;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+        }
+
+        .cancel-access-button {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+            margin-left: 0.5rem;
+        }
+
+        .cancel-access-button:hover {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .change-decision-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+        }
+
+        .change-decision-button:hover {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Approval Table Styles */
+        .approval-table-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .approval-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .approval-table thead {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .approval-table th {
+            text-align: left;
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .approval-table td {
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: #374151;
+            border-top: 1px solid rgba(229, 231, 235, 0.6);
+        }
+
+        .approval-table tbody tr {
+            transition: background 0.2s;
+            background: white;
+        }
+
+        .approval-table tbody tr:hover {
+            background: rgba(249, 250, 251, 0.9);
+        }
+
+        .approval-table tbody tr:nth-child(even) {
+            background: rgba(249, 250, 251, 0.5);
+        }
+
+        .approval-table tbody tr:nth-child(even):hover {
+            background: rgba(249, 250, 251, 0.9);
+        }
+
+        .user-id-cell {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .user-name-cell {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .role-cell {
+            color: #6b7280;
+        }
+
+        .email-cell {
+            color: #6b7280;
+            font-size: 0.8125rem;
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .three-column-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .home-container {
+                padding: 0 0.5rem;
+            }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .messages-container::-webkit-scrollbar,
+        .search-results::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .messages-container::-webkit-scrollbar-track,
+        .search-results::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb,
+        .search-results::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb:hover,
+        .search-results::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">MN Team Portal</div>
+            <nav>
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#summary" class="nav-link">Summary</a>
+                <a href="#individual-stories" class="nav-link">IndividualStories</a>
+                <a href="#tools" class="nav-link">Tools</a>
+                <a href="#how-it-works" class="nav-link">How it works</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#pending-approvals" class="nav-link">Pending Approvals</a>
+                <div class="user-greeting" onclick="toggleUserMenu()">
+                    Hello, <span id="userGreetingName">John Doe</span>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="changePassword(); return false;">Change Password</a>
+                        <a href="#" onclick="logout(); return false;">Logout</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Options Modal -->
+    <div class="modal-overlay" id="searchModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Search Options</h3>
+                <button class="modal-close" onclick="closeSearchModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Year</label>
+                    <select class="form-select" id="yearSelect">
+                        <option value="">Select Year</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+                <!-- NEW REQUIREMENT 2: LOB with Manual Entry -->
+                <div class="form-group">
+                    <label class="form-label">LOB (Select or Type Manually)</label>
+                    <input type="text" class="form-input" id="lobSelect" list="lobOptions" placeholder="Select or enter LOB..." oninput="handleLOBChange()">
+                    <datalist id="lobOptions">
+                        <option value="MI">
+                        <option value="NV">
+                        <option value="MS">
+                    </datalist>
+                    <div class="form-hint">Choose from list or type your own value</div>
+                </div>
+                <!-- END NEW REQUIREMENT 2: LOB Field -->
+                <!-- NEW REQUIREMENT 2: Dynamic FS Field Container -->
+                <div class="form-group" id="fsFieldContainer">
+                    <label class="form-label">File System</label>
+                    <select class="form-select" id="fsSelect">
+                        <option value="">Select FS</option>
+                        <option value="FS1">FS1</option>
+                        <option value="FS2">FS2</option>
+                        <option value="FS3">FS3</option>
+                    </select>
+                </div>
+                <!-- END NEW REQUIREMENT 2: FS Field -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeSearchModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="performSearch()">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Message Modal (Admin Only) -->
+    <div class="modal-overlay" id="addMessageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Announcement</h3>
+                <button class="modal-close" onclick="closeAddMessageModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Message Type</label>
+                    <select class="form-select" id="messageType">
+                        <option value="info">Information</option>
+                        <option value="success">Success</option>
+                        <option value="warning">Warning</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="messageTitle" class="form-input" placeholder="Enter message title...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea id="messageContent" class="form-textarea" placeholder="Enter your message..."></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeAddMessageModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="postMessage()">Post Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="home-container">
+            <h1>Welcome back, <span class="username" id="heroUserName">John Doe</span></h1>
+            
+            <div class="three-column-grid">
+                <!-- Calendar -->
+                <div class="glass-card">
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+                        <h3 class="calendar-title" id="calendarTitle">March 2026</h3>
+                        <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+                    </div>
+                    
+                    <div class="calendar-content">
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar will be generated by JavaScript -->
+                        </div>
+
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <div class="legend-color blue-gradient"></div>
+                                <span class="legend-text">Current Week Deployment</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color blue-light"></div>
+                                <span class="legend-text">Deployment Day</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Box -->
+                <div class="glass-card">
+                    <h3 class="section-title">Search Stories</h3>
+                    
+                    <div class="search-content">
+                        <div class="search-box">
+                            <div class="search-input-wrapper">
+                                <input type="text" id="searchInput" class="search-input" placeholder="Enter Story ID...">
+                                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                            <button class="search-button" onclick="openSearchModal()">Search</button>
+                        </div>
+
+                        <div id="searchResults" style="display: none;">
+                            <div class="search-results">
+                                <table class="results-table">
+                                    <!-- NEW REQUIREMENT 1: Updated table headers for 5 columns -->
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Year</th>
+                                            <th>LOB</th>
+                                            <th>FS</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <!-- END NEW REQUIREMENT 1: Table headers -->
+                                    <tbody id="resultsBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Corner / Announcements -->
+                <div class="glass-card">
+                    <div class="section-header">
+                        <h3 class="section-title" style="margin: 0;">📢 Announcements</h3>
+                        <button class="add-message-btn" id="addMessageBtn" onclick="openAddMessageModal()" style="display: none;">
+                            + Add Message
+                        </button>
+                    </div>
+                    
+                    <div class="messages-content">
+                        <div class="messages-container" id="messagesContainer">
+                            <!-- Messages will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary">
+        <div class="container-narrow">
+            <h1 class="dark">Summary - Story Categories</h1>
+            
+            <!-- 10 Story Tiles Grid -->
+            <div class="story-tiles-grid">
+                <!-- Tile 1: Total Stories -->
+                <div class="story-tile" onclick="openStoryModal('Total Stories', 24)">
+                    <div class="tile-icon">📊</div>
+                    <div class="tile-count">24</div>
+                    <div class="tile-label">Total Stories</div>
+                </div>
+                
+                <!-- Tile 2: RG Stories -->
+                <div class="story-tile tile-blue" onclick="openStoryModal('RG Stories', 12)">
+                    <div class="tile-icon">🔷</div>
+                    <div class="tile-count">12</div>
+                    <div class="tile-label">RG Stories</div>
+                </div>
+                
+                <!-- Tile 3: ENR Stories -->
+                <div class="story-tile tile-green" onclick="openStoryModal('ENR Stories', 10)">
+                    <div class="tile-icon">✅</div>
+                    <div class="tile-count">10</div>
+                    <div class="tile-label">ENR Stories</div>
+                </div>
+                
+                <!-- Tile 4: BF Stories -->
+                <div class="story-tile tile-purple" onclick="openStoryModal('BF Stories', 2)">
+                    <div class="tile-icon">🔮</div>
+                    <div class="tile-count">2</div>
+                    <div class="tile-label">BF Stories</div>
+                </div>
+                
+                <!-- Tile 5: Placeholder -->
+                <div class="story-tile tile-orange" onclick="openStoryModal('Category 5', 8)">
+                    <div class="tile-icon">🎯</div>
+                    <div class="tile-count">8</div>
+                    <div class="tile-label">Category 5</div>
+                </div>
+                
+                <!-- Tile 6: Placeholder -->
+                <div class="story-tile tile-teal" onclick="openStoryModal('Category 6', 15)">
+                    <div class="tile-icon">💎</div>
+                    <div class="tile-count">15</div>
+                    <div class="tile-label">Category 6</div>
+                </div>
+                
+                <!-- Tile 7: Placeholder -->
+                <div class="story-tile tile-pink" onclick="openStoryModal('Category 7', 6)">
+                    <div class="tile-icon">🌸</div>
+                    <div class="tile-count">6</div>
+                    <div class="tile-label">Category 7</div>
+                </div>
+                
+                <!-- Tile 8: Placeholder -->
+                <div class="story-tile tile-indigo" onclick="openStoryModal('Category 8', 20)">
+                    <div class="tile-icon">⚡</div>
+                    <div class="tile-count">20</div>
+                    <div class="tile-label">Category 8</div>
+                </div>
+                
+                <!-- Tile 9: Placeholder -->
+                <div class="story-tile tile-amber" onclick="openStoryModal('Category 9', 11)">
+                    <div class="tile-icon">🌟</div>
+                    <div class="tile-count">11</div>
+                    <div class="tile-label">Category 9</div>
+                </div>
+                
+                <!-- Tile 10: Placeholder -->
+                <div class="story-tile tile-red" onclick="openStoryModal('Category 10', 5)">
+                    <div class="tile-icon">🔥</div>
+                    <div class="tile-count">5</div>
+                    <div class="tile-label">Category 10</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Details Modal -->
+    <div id="storyModal" class="story-modal">
+        <div class="story-modal-content">
+            <!-- Modal Header -->
+            <div class="story-modal-header">
+                <h2 id="modalTitle" class="story-modal-title">Story Details</h2>
+                <button class="story-modal-close" onclick="closeStoryModal()">&times;</button>
+            </div>
+            
+            <!-- Modal Body with Table -->
+            <div class="story-modal-body">
+                <div class="story-table-container">
+                    <table class="story-data-table" id="storyDataTable">
+                        <thead>
+                            <tr>
+                                <th onclick="toggleColumnMenu(0, event)">
+                                    <span class="th-content">
+                                        ID
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon0">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(1, event)">
+                                    <span class="th-content">
+                                        Description
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon1">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(2, event)">
+                                    <span class="th-content">
+                                        Assigned To
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon2">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(3, event)">
+                                    <span class="th-content">
+                                        Current Lane
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon3">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(4, event)">
+                                    <span class="th-content">
+                                        TD1 Date
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon4">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(5, event)">
+                                    <span class="th-content">
+                                        TD2 Date
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon5">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(6, event)">
+                                    <span class="th-content">
+                                        TD5 Date
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon6">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(7, event)">
+                                    <span class="th-content">
+                                        TD6 Value
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon7">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th onclick="toggleColumnMenu(8, event)">
+                                    <span class="th-content">
+                                        CSO#
+                                        <span class="sort-filter-icons">
+                                            <span class="sort-icon" id="sortIcon8">⇅</span>
+                                            <span class="filter-icon">▼</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="storyTableBody">
+                            <!-- Data will be populated via JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Filter Dropdown Menu -->
+                    <div id="filterDropdown" class="filter-dropdown" style="display: none;">
+                        <div class="filter-dropdown-header">
+                            <button class="filter-sort-btn" onclick="sortColumn('asc')">↑ Sort A to Z</button>
+                            <button class="filter-sort-btn" onclick="sortColumn('desc')">↓ Sort Z to A</button>
+                        </div>
+                        <div class="filter-search-box">
+                            <input type="text" id="filterSearch" placeholder="Search..." onkeyup="filterDropdownValues()">
+                        </div>
+                        <div class="filter-options-header">
+                            <label>
+                                <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()" checked> 
+                                <span>(Select All)</span>
+                            </label>
+                        </div>
+                        <div class="filter-options" id="filterOptions">
+                            <!-- Options populated by JS -->
+                        </div>
+                        <div class="filter-dropdown-footer">
+                            <button class="filter-action-btn filter-cancel" onclick="closeFilterDropdown()">Cancel</button>
+                            <button class="filter-action-btn filter-apply" onclick="applyFilter()">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Stories Section -->
+    <section id="individual-stories">
+        <div class="container-narrow">
+            <h1 class="dark">Individual Stories</h1>
+            
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-info">
+                        <div class="story-meta">
+                            <span class="story-id">STY-1001</span>
+                            <span class="priority-badge priority-high">High</span>
+                        </div>
+                        <h3 class="story-title">Implement user authentication</h3>
+                        <div class="story-details">
+                            <span style="font-weight: 500;">Alice Smith</span>
+                            <span class="separator">•</span>
+                            <span style="color: #2563eb; font-weight: 500;">In Progress</span>
+                        </div>
+                    </div>
+                    <button class="view-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-info">
+                        <div class="story-meta">
+                            <span class="story-id">STY-1002</span>
+                            <span class="priority-badge priority-critical">Critical</span>
+                        </div>
+                        <h3 class="story-title">Fix login page bug</h3>
+                        <div class="story-details">
+                            <span style="font-weight: 500;">Bob Johnson</span>
+                            <span class="separator">•</span>
+                            <span style="color: #16a34a; font-weight: 500;">Done</span>
+                        </div>
+                    </div>
+                    <button class="view-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-info">
+                        <div class="story-meta">
+                            <span class="story-id">STY-1003</span>
+                            <span class="priority-badge priority-medium">Medium</span>
+                        </div>
+                        <h3 class="story-title">Add dashboard analytics</h3>
+                        <div class="story-details">
+                            <span style="font-weight: 500;">Carol White</span>
+                            <span class="separator">•</span>
+                            <span style="color: #6b7280; font-weight: 500;">To Do</span>
+                        </div>
+                    </div>
+                    <button class="view-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-info">
+                        <div class="story-meta">
+                            <span class="story-id">STY-1004</span>
+                            <span class="priority-badge priority-low">Low</span>
+                        </div>
+                        <h3 class="story-title">Update API documentation</h3>
+                        <div class="story-details">
+                            <span style="font-weight: 500;">David Brown</span>
+                            <span class="separator">•</span>
+                            <span style="color: #ca8a04; font-weight: 500;">In Review</span>
+                        </div>
+                    </div>
+                    <button class="view-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-info">
+                        <div class="story-meta">
+                            <span class="story-id">STY-1005</span>
+                            <span class="priority-badge priority-high">High</span>
+                        </div>
+                        <h3 class="story-title">Optimize database queries</h3>
+                        <div class="story-details">
+                            <span style="font-weight: 500;">Eve Davis</span>
+                            <span class="separator">•</span>
+                            <span style="color: #2563eb; font-weight: 500;">In Progress</span>
+                        </div>
+                    </div>
+                    <button class="view-button">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools">
+        <div class="container-narrow">
+            <h1 class="dark">Tools</h1>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3 class="tool-name">JIRA</h3>
+                    <p class="tool-description">Project management and issue tracking</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3 class="tool-name">Confluence</h3>
+                    <p class="tool-description">Team collaboration and documentation</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3 class="tool-name">GitHub</h3>
+                    <p class="tool-description">Code repository and version control</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3 class="tool-name">Jenkins</h3>
+                    <p class="tool-description">CI/CD pipeline automation</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3 class="tool-name">Slack</h3>
+                    <p class="tool-description">Team communication platform</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+
+                <div class="tool-card">
+                    <h3 class="tool-name">Monitoring Dashboard</h3>
+                    <p class="tool-description">System health and performance</p>
+                    <button class="launch-button">Launch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container-narrow">
+            <h1 class="dark">How It Works</h1>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number-wrapper">
+                        <div class="step-number">1</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Create Story</h3>
+                        <p class="step-description">Submit a new story with detailed requirements and acceptance criteria.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number-wrapper">
+                        <div class="step-number">2</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Planning & Assignment</h3>
+                        <p class="step-description">Stories are reviewed, estimated, and assigned to team members during sprint planning.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number-wrapper">
+                        <div class="step-number">3</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Development</h3>
+                        <p class="step-description">Developers work on assigned stories, updating progress and collaborating with the team.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number-wrapper">
+                        <div class="step-number">4</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Review & Testing</h3>
+                        <p class="step-description">Completed stories undergo code review and QA testing before approval.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number-wrapper">
+                        <div class="step-number">5</div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Deployment</h3>
+                        <p class="step-description">Approved stories are deployed on scheduled deployment days (Mon, Wed, Thu).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div style="max-width: 768px; margin: 0 auto;">
+            <h1 class="dark">Contact Us</h1>
+            
+            <div class="contact-form">
+                <form onsubmit="return handleSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input" placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="your.email@company.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" placeholder="How can we help?">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" placeholder="Your message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+
+                <div class="contact-info">
+                    <h3>Other Ways to Reach Us</h3>
+                    <div class="contact-details">
+                        <div><strong>Email:</strong> support@mnteam.com</div>
+                        <div><strong>Phone:</strong> +1 (555) 123-4567</div>
+                        <div><strong>Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM EST</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pending Approvals Section -->
+    <section id="pending-approvals">
+        <div class="container-narrow">
+            <h1 class="dark">Pending Approvals</h1>
+            
+            <div class="approval-table-container">
+                <table class="approval-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>User Name</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approvalTableBody">
+                        <!-- Table rows will be dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const storedUser = sessionStorage.getItem('portalUser');
+        const currentUser = storedUser ? JSON.parse(storedUser) : null;
+        const isAdmin = !!(currentUser && currentUser.role && currentUser.role.toLowerCase() === 'admin');
+
+        function hydrateUserDetails() {
+            const greetingNameEl = document.getElementById('userGreetingName');
+            const heroNameEl = document.getElementById('heroUserName');
+            const displayName = currentUser && currentUser.userName ? currentUser.userName : 'User';
+            if (greetingNameEl) {
+                greetingNameEl.textContent = displayName;
+            }
+            if (heroNameEl) {
+                heroNameEl.textContent = displayName;
+            }
+            const addMessageBtn = document.getElementById('addMessageBtn');
+            if (addMessageBtn) {
+                addMessageBtn.style.display = isAdmin ? 'block' : 'none';
+            }
+        }
+
+        // Messages array - stores all announcements
+        let messages = [
+            { id: 1, type: 'success', title: 'Deployment Successful', content: 'Release v2.3.1 deployed to production.', date: 'Mar 3' },
+            { id: 2, type: 'info', title: 'Upcoming Deployment', content: 'Next window: Wed, March 5th at 2:00 PM.', date: 'Mar 3' },
+            { id: 3, type: 'warning', title: 'Pending Approvals', content: '3 stories waiting for your approval.', date: 'Mar 2' },
+            { id: 4, type: 'info', title: 'Team Update', content: 'Sprint planning Friday at 10:00 AM.', date: 'Mar 1' },
+            { id: 5, type: 'warning', title: 'System Maintenance', content: 'Scheduled maintenance on Sunday, 2-4 AM.', date: 'Feb 28' }
+        ];
+
+        // Render messages
+        function renderMessages() {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '';
+
+            messages.forEach(msg => {
+                const iconSvg = msg.type === 'success' 
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+                    : msg.type === 'warning'
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+
+                const messageHtml = `
+                    <div class="message-card ${msg.type}">
+                        <div class="message-content">
+                            <svg class="message-icon ${msg.type}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                ${iconSvg}
+                            </svg>
+                            <div class="message-body">
+                                <div class="message-header">
+                                    <h4 class="message-title">${msg.title}</h4>
+                                    <span class="message-date">${msg.date}</span>
+                                </div>
+                                <p class="message-text">${msg.content}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += messageHtml;
+            });
+        }
+
+        // Open Add Message Modal
+        function openAddMessageModal() {
+            document.getElementById('addMessageModal').classList.add('show');
+        }
+
+        // Close Add Message Modal
+        function closeAddMessageModal() {
+            document.getElementById('addMessageModal').classList.remove('show');
+            // Reset form
+            document.getElementById('messageType').value = 'info';
+            document.getElementById('messageTitle').value = '';
+            document.getElementById('messageContent').value = '';
+        }
+
+        // Post new message
+        function postMessage() {
+            const type = document.getElementById('messageType').value;
+            const title = document.getElementById('messageTitle').value.trim();
+            const content = document.getElementById('messageContent').value.trim();
+
+            if (!title || !content) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Get current date
+            const date = new Date();
+            const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+            // Create new message
+            const newMessage = {
+                id: messages.length + 1,
+                type: type,
+                title: title,
+                content: content,
+                date: dateStr
+            };
+
+            // Add to beginning of messages array
+            messages.unshift(newMessage);
+
+            // Re-render messages
+            renderMessages();
+
+            // Close modal
+            closeAddMessageModal();
+
+            // Show success notification
+            alert('Message posted successfully!');
+        }
+
+        // Clear search on page load
+        window.addEventListener('load', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            renderMessages(); // Initial render
+        });
+
+        // Calendar state
+        let currentDate = new Date(2026, 2, 3); // March 3, 2026
+        const today = new Date(2026, 2, 3);
+        let lastStorySearch = null;
+
+        // User menu toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userGreeting = document.querySelector('.user-greeting');
+            const dropdown = document.getElementById('userDropdown');
+            if (!userGreeting.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        function changePassword() {
+            alert('Change Password functionality would be implemented here');
+        }
+
+        async function logout() {
+            if (!confirm('Are you sure you want to logout?')) {
+                return;
+            }
+
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+            } catch (error) {
+                console.error('Logout request failed', error);
+            } finally {
+                sessionStorage.removeItem('portalUser');
+                window.location.href = '/login.html';
+            }
+        }
+
+        // ========== NEW REQUIREMENT 2: LOB/FS Dynamic Field Logic ==========
+        // Predefined LOB list
+        const predefinedLOBs = ['MI', 'NV', 'MS'];
+
+        // Mock FS data based on LOB (simulating database query)
+        const lobToFSMapping = {
+            'MI': ['FS1', 'FS2', 'FS3'],
+            'NV': ['FS4', 'FS5', 'FS6'],
+            'MS': ['FS7', 'FS8', 'FS9']
+        };
+
+        // Handle LOB field changes
+        function handleLOBChange() {
+            const lobValue = document.getElementById('lobSelect').value.trim();
+            const fsContainer = document.getElementById('fsFieldContainer');
+            
+            // Check if LOB is from predefined list
+            const isPredefinedLOB = predefinedLOBs.includes(lobValue);
+            
+            if (isPredefinedLOB) {
+                // Show dropdown with FS options based on selected LOB
+                const fsOptions = lobToFSMapping[lobValue] || [];
+                fsContainer.innerHTML = `
+                    <label class="form-label">File System</label>
+                    <select class="form-select" id="fsSelect">
+                        <option value="">Select FS</option>
+                        ${fsOptions.map(fs => `<option value="${fs}">${fs}</option>`).join('')}
+                    </select>
+                    <div class="form-hint">Auto-populated based on selected LOB</div>
+                `;
+            } else if (lobValue) {
+                // Show text input for manual entry
+                fsContainer.innerHTML = `
+                    <label class="form-label">File System</label>
+                    <input type="text" class="form-input" id="fsSelect" placeholder="Enter FS value...">
+                    <div class="form-hint">Manual entry mode - type your FS value</div>
+                `;
+            } else {
+                // Reset to default dropdown when LOB is empty
+                fsContainer.innerHTML = `
+                    <label class="form-label">File System</label>
+                    <select class="form-select" id="fsSelect">
+                        <option value="">Select FS</option>
+                        <option value="FS1">FS1</option>
+                        <option value="FS2">FS2</option>
+                        <option value="FS3">FS3</option>
+                    </select>
+                `;
+            }
+        }
+        // ========== END NEW REQUIREMENT 2 ==========
+
+        // Search Modal Functions
+        function openSearchModal() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput.value.trim()) {
+                alert('Please enter a Story ID');
+                return;
+            }
+            document.getElementById('searchModal').classList.add('show');
+        }
+
+        function closeSearchModal() {
+            document.getElementById('searchModal').classList.remove('show');
+            // NEW REQUIREMENT 2: Reset fields including dynamic FS field
+            document.getElementById('yearSelect').value = '';
+            document.getElementById('lobSelect').value = '';
+            // Reset FS field to default dropdown
+            const fsContainer = document.getElementById('fsFieldContainer');
+            fsContainer.innerHTML = `
+                <label class="form-label">File System</label>
+                <select class="form-select" id="fsSelect">
+                    <option value="">Select FS</option>
+                    <option value="FS1">FS1</option>
+                    <option value="FS2">FS2</option>
+                    <option value="FS3">FS3</option>
+                </select>
+            `;
+        }
+
+        async function performSearch() {
+            const storyId = document.getElementById('searchInput').value.trim();
+            const year = document.getElementById('yearSelect').value;
+            const lob = document.getElementById('lobSelect').value.trim();
+            const fsField = document.getElementById('fsSelect');
+            const fs = fsField.value.trim();
+
+            if (!year || !lob || !fs) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            closeSearchModal();
+            lastStorySearch = { storyId, year, lob, fs };
+
+            try {
+                const response = await fetch('/api/stories/check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(lastStorySearch)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || 'Unable to search right now. Please try again.');
+                    return;
+                }
+
+                updateSearchResults(lastStorySearch, data.exists);
+            } catch (error) {
+                console.error('Story search failed', error);
+                alert('Unable to search right now. Please try again.');
+            }
+        }
+
+        function updateSearchResults(params, exists) {
+            const { storyId, year, lob, fs } = params;
+            const resultsBody = document.getElementById('resultsBody');
+            const actionCell = exists
+                ? '<span class="exists-text">Already exists</span>'
+                : `<button class="add-folder-button" onclick="addFolderToSharedDrive('${storyId}', '${year}', '${lob}', '${fs}')">Add</button>`;
+
+            resultsBody.innerHTML = `
+                <tr>
+                    <td><a href="workflow.html?storyId=${storyId}&year=${year}&lob=${lob}&fs=${fs}" class="story-id-link">${storyId}</a></td>
+                    <td>${year}</td>
+                    <td>${lob}</td>
+                    <td>${fs}</td>
+                    <td>${actionCell}</td>
+                </tr>
+            `;
+
+            document.getElementById('searchResults').style.display = 'block';
+        }
+
+        async function addFolderToSharedDrive(storyId, year, lob, fs) {
+            const folderPath = `${year}/${lob}/${fs}/${storyId}`;
+
+            if (!confirm(`Add folder for Story ${storyId}?\n\nThis will create: ${folderPath}`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/stories/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ storyId, year, lob, fs })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || 'Unable to create folder.');
+                    return;
+                }
+
+                alert(data.message || `Success! Folder created at: ${data.path}`);
+                updateSearchResults({ storyId, year, lob, fs }, true);
+            } catch (error) {
+                console.error('Create folder failed', error);
+                alert('Unable to create folder right now. Please try again.');
+            }
+        }
+
+        // Generate calendar
+        function generateCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update title
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('calendarTitle').textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+            
+            // Clear calendar
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                calendarGrid.appendChild(header);
+            });
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                emptyDay.style.visibility = 'hidden';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                
+                const currentDay = new Date(year, month, day);
+                const dayOfWeek = currentDay.getDay();
+                
+                // Check if deployment day (Monday=1, Wednesday=3, Thursday=4)
+                const isDeployment = dayOfWeek === 1 || dayOfWeek === 3 || dayOfWeek === 4;
+                
+                if (isDeployment) {
+                    dayElement.classList.add('deployment');
+                }
+                
+                // Check if current week deployment (only for today's week)
+                if (isCurrentWeek(currentDay) && isDeployment && month === today.getMonth() && year === today.getFullYear()) {
+                    dayElement.classList.add('current-week-deployment');
+                    dayElement.classList.remove('deployment');
+                }
+                
+                // Check if today
+                if (currentDay.toDateString() === today.toDateString()) {
+                    dayElement.classList.add('today');
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+        
+        // Check if date is in current week
+        function isCurrentWeek(date) {
+            const currentWeekStart = new Date(today);
+            const dayOfWeek = today.getDay();
+            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+            currentWeekStart.setDate(diff);
+            currentWeekStart.setHours(0, 0, 0, 0);
+            
+            const currentWeekEnd = new Date(currentWeekStart);
+            currentWeekEnd.setDate(currentWeekStart.getDate() + 6);
+            
+            return date >= currentWeekStart && date <= currentWeekEnd;
+        }
+        
+        // Change month
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            generateCalendar();
+        }
+        
+        // Initialize calendar on load
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCalendar();
+        });
+
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+            return false;
+        }
+
+        // ===== Pending Approvals Table =====
+        let pendingApprovals = [];
+
+        function getAdminPayload() {
+            if (!isAdmin) {
+                return null;
+            }
+            if (!currentUser || !currentUser.userName || !currentUser.password) {
+                alert('Admin credentials missing. Please log out and log back in as admin.');
+                return null;
+            }
+            return {
+                adminUserName: currentUser.userName,
+                adminPassword: currentUser.password
+            };
+        }
+
+        async function loadPendingApprovals() {
+            const adminPayload = getAdminPayload();
+            if (!adminPayload) {
+                pendingApprovals = [];
+                renderApprovalTable();
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/pending-users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(adminPayload)
+                });
+
+                const data = await response.json().catch(() => []);
+
+                if (!response.ok) {
+                    alert(data.message || 'Unable to load pending approvals.');
+                    pendingApprovals = [];
+                } else {
+                    pendingApprovals = data;
+                }
+                renderApprovalTable();
+            } catch (error) {
+                console.error('Error loading pending approvals', error);
+                alert('Unable to load pending approvals right now. Please try again.');
+            }
+        }
+
+        function renderApprovalTable() {
+            const tableBody = document.getElementById('approvalTableBody');
+            if (!tableBody) {
+                return;
+            }
+
+            if (!isAdmin) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 1.5rem; color: #6b7280;">
+                            Admin access required to view pending approvals.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            if (!pendingApprovals.length) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 1.5rem; color: #6b7280;">
+                            No pending approvals at the moment.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = '';
+
+            pendingApprovals.forEach((user, index) => {
+                const row = document.createElement('tr');
+                const status = (user.status || '').toLowerCase();
+                let actionButtons = '';
+
+                if (status === 'pending') {
+                    actionButtons = `
+                        <div class="action-cell">
+                            <button class="approve-button" onclick="handleApprove(${index})">Approve</button>
+                        </div>
+                    `;
+                } else if (status === 'approved') {
+                    actionButtons = `
+                        <div class="action-cell">
+                            <span class="approved-status">Approved</span>
+                            <button class="cancel-access-button" onclick="handleCancelAccess(${index})">Cancel Access</button>
+                        </div>
+                    `;
+                } else {
+                    actionButtons = `
+                        <div class="action-cell">
+                            <span class="cancelled-status">${user.status}</span>
+                        </div>
+                    `;
+                }
+
+                row.innerHTML = `
+                    <td class="user-id-cell">${user.userId}</td>
+                    <td class="user-name-cell">${user.userName}</td>
+                    <td class="role-cell">${user.role}</td>
+                    <td class="email-cell">${user.email}</td>
+                    <td>${actionButtons}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function handleApprove(index) {
+            if (!isAdmin) {
+                return;
+            }
+            const adminPayload = getAdminPayload();
+            if (!adminPayload) {
+                return;
+            }
+
+            const user = pendingApprovals[index];
+
+            try {
+                const response = await fetch('/api/auth/approve-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ...adminPayload,
+                        userId: user.userId
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    alert(data.message || 'Unable to approve user.');
+                    return;
+                }
+
+                alert(data.message || `${user.userName} approved successfully.`);
+                await loadPendingApprovals();
+            } catch (error) {
+                console.error('Error approving user', error);
+                alert('Unable to approve user right now. Please try again.');
+            }
+        }
+
+        async function handleCancelAccess(index) {
+            if (!isAdmin) {
+                return;
+            }
+            const adminPayload = getAdminPayload();
+            if (!adminPayload) {
+                return;
+            }
+
+            const user = pendingApprovals[index];
+            if (!confirm(`Cancel access for ${user.userName}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/cancel-access', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ...adminPayload,
+                        userId: user.userId
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    alert(data.message || 'Unable to cancel access.');
+                    return;
+                }
+
+                alert(data.message || 'Access revoked successfully.');
+                await loadPendingApprovals();
+            } catch (error) {
+                console.error('Error cancelling access', error);
+                alert('Unable to cancel access right now. Please try again.');
+            }
+        }
+
+        // Story Modal Functions
+        function generateMockStoryData(category, count) {
+            const data = [];
+            const lanes = ['Backlog', 'In Progress', 'Review', 'Testing', 'Done'];
+            const users = ['Alice Smith', 'Bob Johnson', 'Carol White', 'David Brown', 'Emma Davis', 'Frank Wilson', 'Grace Lee', 'Henry Chen'];
+            const descriptions = [
+                'User authentication module',
+                'Payment gateway integration',
+                'Dashboard analytics view',
+                'Mobile responsive design',
+                'API endpoint optimization',
+                'Database schema migration',
+                'Email notification system',
+                'File upload functionality',
+                'Search feature enhancement',
+                'Performance monitoring',
+                'Security audit implementation',
+                'Third-party service integration',
+                'Report generation module',
+                'User profile management',
+                'Access control system'
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const id = `${category.substring(0, 3).toUpperCase()}-${1000 + i}`;
+                const desc = descriptions[Math.floor(Math.random() * descriptions.length)];
+                const assignedTo = users[Math.floor(Math.random() * users.length)];
+                const lane = lanes[Math.floor(Math.random() * lanes.length)];
+                
+                const td1 = new Date(2026, 2, Math.floor(Math.random() * 28) + 1);
+                const td2 = new Date(2026, 2, Math.floor(Math.random() * 28) + 1);
+                const td5 = new Date(2026, 2, Math.floor(Math.random() * 28) + 1);
+                const td6Value = (Math.random() * 1000).toFixed(2);
+                const cso = `CSO-${2026}${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`;
+
+                data.push({
+                    id: id,
+                    description: desc,
+                    assignedTo: assignedTo,
+                    currentLane: lane,
+                    td1Date: td1.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                    td2Date: td2.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                    td5Date: td5.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                    td6Value: `$${td6Value}`,
+                    cso: cso
+                });
+            }
+            return data;
+        }
+
+        let currentStoryData = [];
+        let filteredStoryData = [];
+        let columnFilters = {}; // Store active filters per column
+        let currentFilterColumn = null;
+        let currentSortColumn = null;
+        let currentSortDirection = null;
+
+        const columnNames = ['id', 'description', 'assignedTo', 'currentLane', 'td1Date', 'td2Date', 'td5Date', 'td6Value', 'cso'];
+
+        function openStoryModal(category, count) {
+            currentStoryData = generateMockStoryData(category, count);
+            filteredStoryData = [...currentStoryData];
+            columnFilters = {};
+            currentSortColumn = null;
+            currentSortDirection = null;
+            document.getElementById('modalTitle').textContent = `${category} - ${count} Stories`;
+            renderStoryTable(filteredStoryData);
+            document.getElementById('storyModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            resetSortIcons();
+        }
+
+        function closeStoryModal() {
+            document.getElementById('storyModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            closeFilterDropdown();
+        }
+
+        function renderStoryTable(data) {
+            const tbody = document.getElementById('storyTableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.id}</td>
+                    <td>${row.description}</td>
+                    <td>${row.assignedTo}</td>
+                    <td>${row.currentLane}</td>
+                    <td>${row.td1Date}</td>
+                    <td>${row.td2Date}</td>
+                    <td>${row.td5Date}</td>
+                    <td>${row.td6Value}</td>
+                    <td>${row.cso}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleColumnMenu(columnIndex, event) {
+            event.stopPropagation();
+            
+            const dropdown = document.getElementById('filterDropdown');
+            const th = event.currentTarget;
+            const rect = th.getBoundingClientRect();
+            
+            // If clicking the same column, toggle visibility
+            if (currentFilterColumn === columnIndex && dropdown.style.display === 'block') {
+                closeFilterDropdown();
+                return;
+            }
+            
+            currentFilterColumn = columnIndex;
+            
+            // Position dropdown
+            dropdown.style.display = 'block';
+            dropdown.style.left = rect.left + 'px';
+            dropdown.style.top = (rect.bottom + 5) + 'px';
+            
+            // Populate filter options
+            populateFilterOptions(columnIndex);
+        }
+
+        function populateFilterOptions(columnIndex) {
+            const columnName = columnNames[columnIndex];
+            const uniqueValues = [...new Set(currentStoryData.map(row => row[columnName]))].sort();
+            
+            const filterOptions = document.getElementById('filterOptions');
+            filterOptions.innerHTML = '';
+            
+            const selectedValues = columnFilters[columnIndex] || new Set(uniqueValues);
+            
+            uniqueValues.forEach(value => {
+                const label = document.createElement('label');
+                label.className = 'filter-option';
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = value;
+                checkbox.checked = selectedValues.has(value);
+                
+                const span = document.createElement('span');
+                span.textContent = value;
+                
+                label.appendChild(checkbox);
+                label.appendChild(span);
+                filterOptions.appendChild(label);
+            });
+            
+            // Update "Select All" checkbox
+            updateSelectAllCheckbox();
+        }
+
+        function updateSelectAllCheckbox() {
+            const checkboxes = document.querySelectorAll('#filterOptions input[type="checkbox"]');
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            selectAllCheckbox.checked = allChecked;
+        }
+
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const checkboxes = document.querySelectorAll('#filterOptions input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = selectAllCheckbox.checked);
+        }
+
+        function filterDropdownValues() {
+            const searchValue = document.getElementById('filterSearch').value.toLowerCase();
+            const options = document.querySelectorAll('.filter-option');
+            
+            options.forEach(option => {
+                const text = option.textContent.toLowerCase();
+                option.style.display = text.includes(searchValue) ? 'flex' : 'none';
+            });
+        }
+
+        function applyFilter() {
+            const checkboxes = document.querySelectorAll('#filterOptions input[type="checkbox"]:checked');
+            const selectedValues = new Set(Array.from(checkboxes).map(cb => cb.value));
+            
+            if (selectedValues.size === 0) {
+                delete columnFilters[currentFilterColumn];
+            } else {
+                const columnName = columnNames[currentFilterColumn];
+                const allValues = [...new Set(currentStoryData.map(row => row[columnName]))];
+                
+                // Only store filter if not all values are selected
+                if (selectedValues.size < allValues.length) {
+                    columnFilters[currentFilterColumn] = selectedValues;
+                } else {
+                    delete columnFilters[currentFilterColumn];
+                }
+            }
+            
+            applyAllFilters();
+            closeFilterDropdown();
+        }
+
+        function applyAllFilters() {
+            filteredStoryData = currentStoryData.filter(row => {
+                return Object.keys(columnFilters).every(colIndex => {
+                    const columnName = columnNames[colIndex];
+                    return columnFilters[colIndex].has(row[columnName]);
+                });
+            });
+            
+            // Re-apply sort if active
+            if (currentSortColumn !== null) {
+                applySortToData(currentSortDirection);
+            } else {
+                renderStoryTable(filteredStoryData);
+            }
+        }
+
+        function closeFilterDropdown() {
+            document.getElementById('filterDropdown').style.display = 'none';
+            document.getElementById('filterSearch').value = '';
+            currentFilterColumn = null;
+        }
+
+        function sortColumn(direction) {
+            if (currentFilterColumn === null) return;
+            
+            currentSortColumn = currentFilterColumn;
+            currentSortDirection = direction;
+            
+            applySortToData(direction);
+            updateSortIcon(currentFilterColumn, direction);
+            closeFilterDropdown();
+        }
+
+        function applySortToData(direction) {
+            const columnName = columnNames[currentSortColumn];
+            
+            filteredStoryData.sort((a, b) => {
+                let valA = a[columnName];
+                let valB = b[columnName];
+                
+                // Handle numeric values (TD6 Value)
+                if (columnName === 'td6Value') {
+                    valA = parseFloat(valA.replace('$', ''));
+                    valB = parseFloat(valB.replace('$', ''));
+                }
+                
+                if (direction === 'asc') {
+                    return valA > valB ? 1 : valA < valB ? -1 : 0;
+                } else {
+                    return valA < valB ? 1 : valA > valB ? -1 : 0;
+                }
+            });
+            
+            renderStoryTable(filteredStoryData);
+        }
+
+        function updateSortIcon(columnIndex, direction) {
+            resetSortIcons();
+            const sortIcon = document.getElementById(`sortIcon${columnIndex}`);
+            sortIcon.classList.add('active');
+            sortIcon.textContent = direction === 'asc' ? '↑' : '↓';
+        }
+
+        function resetSortIcons() {
+            for (let i = 0; i < 9; i++) {
+                const sortIcon = document.getElementById(`sortIcon${i}`);
+                if (sortIcon) {
+                    sortIcon.classList.remove('active');
+                    sortIcon.textContent = '⇅';
+                }
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('filterDropdown');
+            const modal = document.getElementById('storyModal');
+            
+            if (modal && event.target === modal) {
+                closeStoryModal();
+            }
+            
+            if (dropdown && dropdown.style.display === 'block' && !dropdown.contains(event.target)) {
+                closeFilterDropdown();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('storyModal');
+                const dropdown = document.getElementById('filterDropdown');
+                
+                if (dropdown && dropdown.style.display === 'block') {
+                    closeFilterDropdown();
+                } else if (modal && modal.style.display === 'block') {
+                    closeStoryModal();
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            hydrateUserDetails();
+            renderApprovalTable();
+            if (isAdmin) {
+                loadPendingApprovals();
+            }
+        });
+    </script>
+</body>
+</html>
