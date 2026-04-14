@@ -2804,7 +2804,7 @@
                             <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
-                    <div class="tile-count">12</div>
+                    <div class="tile-count" id="rgStoriesCount">12</div>
                     <div class="tile-label">RG Stories</div>
                 </div>
                 
@@ -3061,7 +3061,7 @@
                             <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                         </svg>
                     </div>
-                    <div class="user-tile-count">8</div>
+                    <div class="user-tile-count" id="myActiveStoriesCount">8</div>
                     <div class="user-tile-label">My Active Stories</div>
                     <div class="user-tile-badge">In Progress</div>
                 </div>
@@ -3313,6 +3313,11 @@
         let summaryDataLoaded = false;
         let summaryDataCache = null;
         let summaryRequestPromise = null;
+        const MY_ACTIVE_ASSIGNEE = 'david brown';
+
+        function isMyActiveStory(row) {
+            return String(row?.assignedTo || '').trim().toLowerCase() === MY_ACTIVE_ASSIGNEE;
+        }
 
         function hydrateUserDetails() {
             const greetingNameEl = document.getElementById('userGreetingName');
@@ -3514,6 +3519,23 @@
             const totalCountEl = document.getElementById('totalStoriesCount');
             if (totalCountEl && typeof apiData?.totalStories === 'number') {
                 totalCountEl.textContent = apiData.totalStories;
+            }
+
+            const rgCountEl = document.getElementById('rgStoriesCount');
+            if (rgCountEl) {
+                const rows = Array.isArray(apiData?.data) ? apiData.data : [];
+                const testingCount = rows.filter(row => {
+                    const lane = String(row?.currentLane || '').trim().toLowerCase();
+                    return lane === 'testing';
+                }).length;
+                rgCountEl.textContent = testingCount;
+            }
+
+            const myActiveCountEl = document.getElementById('myActiveStoriesCount');
+            if (myActiveCountEl) {
+                const rows = Array.isArray(apiData?.data) ? apiData.data : [];
+                const myActiveCount = rows.filter(isMyActiveStory).length;
+                myActiveCountEl.textContent = myActiveCount;
             }
         }
 
@@ -4233,6 +4255,29 @@
                 } else {
                     currentStoryData = generateMockStoryData(category, count);
                 }
+            } else if (category === 'RG Stories') {
+                const apiData = await loadSummaryFromApi(false, { updateSummaryUi: false });
+                if (apiData && Array.isArray(apiData.data)) {
+                    const testingRows = apiData.data.filter(row => {
+                        const lane = String(row?.currentLane || '').trim().toLowerCase();
+                        return lane === 'testing';
+                    });
+                    currentStoryData = mapSummaryApiRows(testingRows);
+                    currentCount = currentStoryData.length;
+                } else {
+                    currentStoryData = [];
+                    currentCount = 0;
+                }
+            } else if (category === 'My Active Stories') {
+                const apiData = await loadSummaryFromApi(false, { updateSummaryUi: false });
+                if (apiData && Array.isArray(apiData.data)) {
+                    const myActiveRows = apiData.data.filter(isMyActiveStory);
+                    currentStoryData = mapSummaryApiRows(myActiveRows);
+                    currentCount = currentStoryData.length;
+                } else {
+                    currentStoryData = [];
+                    currentCount = 0;
+                }
             } else {
                 currentStoryData = generateMockStoryData(category, count);
             }
@@ -4255,6 +4300,29 @@
                         currentCount = apiData.totalStories || currentStoryData.length;
                     } else {
                         currentStoryData = generateMockStoryData(currentCategory, currentCount);
+                    }
+                } else if (currentCategory === 'RG Stories') {
+                    const apiData = await loadSummaryFromApi(true, { updateSummaryUi: false });
+                    if (apiData && Array.isArray(apiData.data)) {
+                        const testingRows = apiData.data.filter(row => {
+                            const lane = String(row?.currentLane || '').trim().toLowerCase();
+                            return lane === 'testing';
+                        });
+                        currentStoryData = mapSummaryApiRows(testingRows);
+                        currentCount = currentStoryData.length;
+                    } else {
+                        currentStoryData = [];
+                        currentCount = 0;
+                    }
+                } else if (currentCategory === 'My Active Stories') {
+                    const apiData = await loadSummaryFromApi(true, { updateSummaryUi: false });
+                    if (apiData && Array.isArray(apiData.data)) {
+                        const myActiveRows = apiData.data.filter(isMyActiveStory);
+                        currentStoryData = mapSummaryApiRows(myActiveRows);
+                        currentCount = currentStoryData.length;
+                    } else {
+                        currentStoryData = [];
+                        currentCount = 0;
                     }
                 } else {
                     currentStoryData = generateMockStoryData(currentCategory, currentCount);
@@ -4309,6 +4377,11 @@
         function renderStoryTable(data) {
             const tbody = document.getElementById('storyTableBody');
             tbody.innerHTML = '';
+
+            if (!Array.isArray(data) || data.length === 0) {
+                tbody.innerHTML = '<tr><td class="top-stories-empty" colspan="9">No stories found for the selected category.</td></tr>';
+                return;
+            }
 
             data.forEach(row => {
                 const tr = document.createElement('tr');
